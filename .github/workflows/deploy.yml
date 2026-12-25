@@ -33,11 +33,12 @@ jobs:
             default: https://opam.ocaml.org
 
       # Forester is the OCaml tool that renders notes/trees into dist/notes/.
-      # Pin the version so the notes output layout stays reproducible.
+      # Forester 5.0 expects the LSP API where languageId is a string.
+      # lsp requires the matching jsonrpc version.
       - name: Install Forester
         run: |
           for attempt in 1 2 3; do
-            opam update && opam install -y forester.5.0 && exit 0
+            opam update && opam install -y forester.5.0 lsp.1.26.0 && exit 0
             echo "opam install failed on attempt ${attempt}; retrying..."
             sleep 15
           done
